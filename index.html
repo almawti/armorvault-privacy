@@ -23,7 +23,7 @@
 
 <section id="ar" dir="rtl" lang="ar">
 <h1>سياسة الخصوصية لتطبيق ArmorVault</h1>
-<p class="meta">تاريخ السريان: 28 ديسمبر 2026</p>
+<p class="meta">تاريخ السريان: 31 ديسمبر 2026</p>
 
 <p>ArmorVault خزنة شخصية للمستندات وكلمات المرور، تعمل على جهازك. توضح هذه السياسة البيانات التي يتعامل معها التطبيق، وكيف يحميها، ومتى تغادر جهازك.</p>
 
@@ -51,25 +51,31 @@
 <h2>3. الأذونات</h2>
 <ul>
   <li><strong>الكاميرا والصور والملفات:</strong> لتصوير المستندات وإرفاق الصور وملفات PDF، فقط عندما تطلب ذلك.</li>
-  <li><strong>البصمة وصورة الوجه:</strong> لقفل التطبيق. يتولى نظام التشغيل التحقق، ولا يصل التطبيق إلى بياناتك الحيوية.</li>
+  <li><strong>البصمة وصورة الوجه:</strong> لقفل التطبيق وحماية العمليات الحساسة، مثل عرض مفتاح الاسترداد ومسح الخزنة. يتولى نظام التشغيل التحقق، ولا يصل التطبيق إلى بياناتك الحيوية.</li>
   <li><strong>الإشعارات:</strong> لتذكيرك بمواعيد انتهاء المستندات والاشتراكات. تُجدول التذكيرات على جهازك.</li>
   <li><strong>المنبّهات الدقيقة (أندرويد):</strong> لتحسين دقة توقيت التذكيرات. يمكنك رفضها.</li>
 </ul>
 <p><strong>تنبيه:</strong> إشعار التذكير يعرض اسم المستند أو الاشتراك، وقد يظهر على شاشة القفل.</p>
 
-<h2>4. كلمة السر الرئيسية ومفتاح الاسترداد</h2>
-<p>إذا أعددت كلمة سر رئيسية، فإنها تحمي عرض مفتاح الاسترداد وتأكيد مسح الخزنة على هذا الجهاز. لا نخزّن كلمة السر الرئيسية ولا نعرفها، ولا نحتفظ بنسخة من مفتاح الاسترداد.</p>
+<h2>4. مفتاح الاسترداد</h2>
+<ul>
+  <li>يُنشأ مفتاح الاسترداد على جهازك عند أول نسخة احتياطية، ويتيح لك فتح نسخك الاحتياطية إذا نسيت كلمة سرها.</li>
+  <li>يُحفظ المفتاح على الجهاز في التخزين الآمن للنظام (Keychain أو Android Keystore). يُعرض عليك عند إنشائه لتحفظه، وعرضه لاحقاً يتطلب البصمة أو صورة الوجه أو رمز الجهاز. وإذا استرجعت نسخة بالمفتاح على جهاز ليس فيه مفتاح، يُحفظ عليه.</li>
+  <li><strong>لا نحتفظ بنسخة من مفتاح الاسترداد ولا نستطيع استرجاعه.</strong> احفظه في مكان آمن خارج جهازك.</li>
+  <li>يمكنك توليد مفتاح جديد في أي وقت. النسخ السابقة تبقى قابلة للفتح بكلمة سرها أو بالمفتاح القديم فقط.</li>
+</ul>
 
 <h2>5. النسخ الاحتياطي والتصدير والمشاركة</h2>
 <ul>
-  <li>تُنشأ النسخة الاحتياطية على جهازك، وتُشفّر بكلمة سر تختارها أنت (AES-256-GCM، مع اشتقاق المفتاح بـ PBKDF2-SHA-256). <strong>لا نعرف كلمة السر هذه ولا نستطيع استرجاعها.</strong></li>
+  <li>تُنشأ النسخة الاحتياطية على جهازك وتُشفّر بتشفير AES-256-GCM، ويمكن فتحها بإحدى طريقتين: كلمة سر تختارها أنت (مع اشتقاق المفتاح بـ PBKDF2-SHA-256)، أو مفتاح الاسترداد (عبر X25519). <strong>لا نعرف كلمة السر ولا المفتاح، ولا نستطيع فتح نسختك إذا فقدتهما معاً.</strong></li>
   <li>ملفات التصدير (مثل CSV وExcel) <strong>غير مشفّرة</strong>، فتعامل معها بحذر.</li>
   <li>عندما تختار حفظ ملف أو مشاركته، يُرسل إلى الوجهة التي تختارها أنت من قائمة المشاركة في النظام، مثل البريد أو خدمة تخزين. تخضع تلك الوجهة لسياسة خصوصيتها. لا يرفع ArmorVault أي ملف من تلقاء نفسه.</li>
 </ul>
 
 <h2>6. الحافظة والروابط</h2>
 <ul>
-  <li>عند نسخ كلمة مرور، يحاول التطبيق مسح الحافظة بعد 60 ثانية. على أندرويد يتم المسح إذا كان التطبيق مفتوحاً، أو فور عودتك إليه.</li>
+  <li>عند نسخ كلمة مرور، تُمسح الحافظة بعد 60 ثانية. على الآيفون يتولى النظام المسح حتى لو انتقل التطبيق إلى الخلفية، ولا تنتقل كلمة المرور المنسوخة إلى أجهزتك الأخرى عبر الحافظة العامة (Universal Clipboard). على أندرويد يتم المسح إذا كان التطبيق مفتوحاً، أو فور عودتك إليه.</li>
+  <li>ينطبق المسح أيضاً على مفتاح الاسترداد والحقول السرية. أما اسم المستخدم والروابط وغيرها فلا تُمسح تلقائياً. وعلى أندرويد، إذا أُغلق التطبيق نهائياً قبل المسح فقد يبقى المحتوى في الحافظة.</li>
   <li>يطلب التطبيق تأكيدك قبل فتح أي رابط أو رقم هاتف محفوظ. عند المتابعة يُرسل الرابط أو الرقم إلى المتصفح أو تطبيق الهاتف.</li>
 </ul>
 
@@ -82,12 +88,13 @@
 </ul>
 <p><strong>لا يُرسل أي محتوى من الخزنة، ولا عدد عناصرها.</strong> راجع أيضاً سياسة الخصوصية لدى <a href="https://www.apple.com/legal/privacy/">Apple</a> و<a href="https://policies.google.com/privacy">Google</a>.</p>
 <p><strong>وضع عدم الاتصال:</strong> عند تفعيله، يوقف التطبيق اتصالاته الذاتية، بما فيها التحقق من الاشتراك، إلى أن توقفه أو تطلب التحقق بنفسك.</p>
+<p><strong>نقل الاشتراك:</strong> اشتراكك مرتبط بحسابك في App Store أو Google Play. لنقله إلى جهاز جديد بنفس النظام، استخدم «استعادة المشتريات» بنفس الحساب. لأن التطبيق لا يستخدم حسابات، لا ينتقل الاشتراك بين الآيفون وأندرويد.</p>
 <p>النسخة المجانية تعرض بطاقة ترويجية داخلية للاشتراك المميز، وليست إعلاناً من طرف ثالث.</p>
 
 <h2>8. الاحتفاظ بالبيانات وحذفها</h2>
 <ul>
-  <li>تبقى بيانات الخزنة على جهازك حتى تحذفها. يمكنك مسح الخزنة كاملة من الإعدادات، أو حذف التطبيق.</li>
-  <li>على الآيفون، قد يحتفظ النظام ببعض عناصر التخزين الآمن بعد حذف التطبيق، ويُكتب فوقها عند إعادة الإعداد.</li>
+  <li>تبقى بيانات الخزنة على جهازك حتى تحذفها. يمكنك مسح الخزنة من التطبيق، فتُحذف المستندات وكلمات المرور والمرفقات ومفتاح الاسترداد. تبقى الإعدادات وأنواعك المخصصة وملفات النسخ المحفوظة، ويمكنك حذف ملفات النسخ من شاشة «التخزين على الجهاز». حذف التطبيق يزيل بياناته من مساحته الخاصة.</li>
+  <li>على الآيفون، قد يحتفظ النظام ببعض عناصر التخزين الآمن بعد حذف التطبيق، ويحذفها التطبيق تلقائياً عند أول تشغيل بعد إعادة تثبيته.</li>
   <li>ملفات النسخ والتصدير التي حفظتها أو شاركتها خارج التطبيق لا تُحذف تلقائياً، واحذفها بنفسك عند الحاجة.</li>
   <li>لطلب حذف بيانات الاشتراك لدى RevenueCat، تواصل معنا.</li>
 </ul>
@@ -106,7 +113,7 @@
 
 <section id="en" dir="ltr" lang="en">
 <h1>ArmorVault Privacy Policy</h1>
-<p class="meta">Effective date: December 28, 2026</p>
+<p class="meta">Effective date: December 31, 2026</p>
 
 <p>ArmorVault is a personal vault for documents and passwords that runs on your device. This policy explains what data the app handles, how it is protected, and when it leaves your device.</p>
 
@@ -134,25 +141,31 @@
 <h2>3. Permissions</h2>
 <ul>
   <li><strong>Camera, photos and files:</strong> to scan documents and attach photos and PDF files, only when you ask to.</li>
-  <li><strong>Fingerprint and Face ID:</strong> to lock the app. The operating system performs the check; the app never accesses your biometric data.</li>
+  <li><strong>Fingerprint and Face ID:</strong> to lock the app and protect sensitive actions, such as showing the recovery key and erasing the vault. The operating system performs the check; the app never accesses your biometric data.</li>
   <li><strong>Notifications:</strong> to remind you of document and subscription expiry dates. Reminders are scheduled on your device.</li>
   <li><strong>Exact alarms (Android):</strong> to make reminder timing more precise. You can decline.</li>
 </ul>
 <p><strong>Note:</strong> a reminder notification shows the document or subscription name, and may appear on your lock screen.</p>
 
-<h2>4. Master password and recovery key</h2>
-<p>If you set up a master password, it protects revealing your recovery key and confirming a vault erase on this device. We do not store or know your master password, and we do not keep a copy of your recovery key.</p>
+<h2>4. Recovery key</h2>
+<ul>
+  <li>A recovery key is created on your device with your first backup, and lets you open your backups if you forget their passphrase.</li>
+  <li>The key is stored on the device in the system's secure storage (Keychain or Android Keystore). It is shown when created so you can save it; viewing it later requires fingerprint, Face ID or your device passcode. If you restore a backup with the key on a device that has none, it is saved on that device.</li>
+  <li><strong>We do not keep a copy of your recovery key and cannot recover it.</strong> Keep it somewhere safe outside your device.</li>
+  <li>You can generate a new key at any time. Earlier backups can then be opened only with their passphrase or with the old key.</li>
+</ul>
 
 <h2>5. Backup, export and sharing</h2>
 <ul>
-  <li>Backups are created on your device and encrypted with a passphrase you choose (AES-256-GCM, with the key derived using PBKDF2-SHA-256). <strong>We do not know this passphrase and cannot recover it.</strong></li>
+  <li>Backups are created on your device and encrypted with AES-256-GCM. A backup can be opened in either of two ways: a passphrase you choose (with the key derived using PBKDF2-SHA-256), or your recovery key (using X25519). <strong>We know neither, and cannot open your backup if you lose both.</strong></li>
   <li>Export files (such as CSV and Excel) are <strong>not encrypted</strong>, so handle them with care.</li>
   <li>When you save or share a file, it goes to the destination you choose from the system share sheet, such as email or a storage service. That destination is governed by its own privacy policy. ArmorVault never uploads a file on its own.</li>
 </ul>
 
 <h2>6. Clipboard and links</h2>
 <ul>
-  <li>When you copy a password, the app tries to clear the clipboard after 60 seconds. On Android, this happens while the app is open, or as soon as you return to it.</li>
+  <li>When you copy a password, the clipboard is cleared after 60 seconds. On iPhone, the system clears it even if the app moves to the background, and the copied password is not shared with your other devices through Universal Clipboard. On Android, this happens while the app is open, or as soon as you return to it.</li>
+  <li>Clearing also applies to the recovery key and secret fields. Usernames, links and other values are not cleared automatically. On Android, if the app is fully closed before clearing, the content may stay on the clipboard.</li>
   <li>The app asks you to confirm before opening any saved link or phone number. If you continue, the link or number is sent to your browser or phone app.</li>
 </ul>
 
@@ -165,12 +178,13 @@
 </ul>
 <p><strong>No vault content, and no count of your items, is ever sent.</strong> See also the privacy policies of <a href="https://www.apple.com/legal/privacy/">Apple</a> and <a href="https://policies.google.com/privacy">Google</a>.</p>
 <p><strong>Offline mode:</strong> when enabled, the app stops the network connections it makes on its own, including subscription checks, until you turn it off or ask for a check yourself.</p>
+<p><strong>Moving your subscription:</strong> your subscription is tied to your App Store or Google Play account. To move it to a new device on the same platform, use "Restore Purchases" with the same account. Because the app does not use accounts, a subscription does not move between iPhone and Android.</p>
 <p>The free version shows an in-app promotional card for the premium subscription. It is not a third-party ad.</p>
 
 <h2>8. Data retention and deletion</h2>
 <ul>
-  <li>Vault data stays on your device until you delete it. You can erase the whole vault from Settings, or delete the app.</li>
-  <li>On iPhone, the system may keep some secure-storage items after the app is deleted; they are overwritten when you set the app up again.</li>
+  <li>Vault data stays on your device until you delete it. You can erase the vault in the app, which deletes documents, passwords, attachments and the recovery key. Settings, your custom types and saved backup files remain; you can delete backup files from the On-Device Storage screen. Deleting the app removes the data in its private storage.</li>
+  <li>On iPhone, the system may keep some secure-storage items after the app is deleted; the app removes them automatically the first time it runs after being reinstalled.</li>
   <li>Backup and export files you saved or shared outside the app are not deleted automatically. Delete them yourself when needed.</li>
   <li>To request deletion of your subscription data held by RevenueCat, contact us.</li>
 </ul>
